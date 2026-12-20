@@ -1,6 +1,6 @@
 {
   "name": "ai-ready-check",
-  "displayName": "AI Readiness Check",
+  "displayName": "Brandy AI Readiness Check",
   "version": "0.1.0",
   "description": "Can ChatGPT, Google AI Mode, Perplexity, Claude and Copilot find, read and understand your website? A 0-100 score, crawler by crawler, with the fixes.",
   "author": { "name": "Brandy", "url": "https://hibrandy.com" },
