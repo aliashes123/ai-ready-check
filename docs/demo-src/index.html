@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><title>AI Readiness Check demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:#0f0f12;color:#eee}
+header{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid #2a2a30;background:#141418}
+header img{width:32px;height:32px;border-radius:8px}header b{font-size:18px}header span{color:#9a9aa6;font-size:14px;margin-left:auto}
+#chat{max-width:1100px;margin:0 auto;padding:20px 28px 80px;height:calc(100vh - 62px);overflow-y:auto;scroll-behavior:smooth}
+.case{color:#ff8a3d;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:26px 0 8px}
+.user{background:#24242b;border-radius:14px;padding:12px 16px;margin:8px 0 8px auto;max-width:78%;white-space:pre-wrap;font-size:15px}
+.tool{display:inline-flex;gap:8px;align-items:center;background:#1d1830;border:1px solid #4b3aa8;color:#c9bcff;border-radius:999px;padding:4px 12px;font:13px ui-monospace,Menlo,monospace;margin:6px 0}
+.out{background:#16161b;border:1px solid #2a2a30;border-radius:12px;padding:14px 18px;margin:6px 0 10px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}td,th{border-bottom:1px solid #2a2a30;padding:4px 8px;text-align:left}th{color:#9a9aa6;font-weight:500}
+pre{background:#0b0b0e;border:1px solid #2a2a30;border-radius:8px;padding:10px 12px;font:12.5px ui-monospace,Menlo,monospace;color:#b7f5c4;white-space:pre-wrap;margin:8px 0}
+.hl{font-weight:600}.err{color:#ff9b9b}
+#title{position:fixed;inset:0;background:#0f0f12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;transition:opacity .6s}
+#title img{width:96px;height:96px;border-radius:22px}#title h1{margin:0;font-size:44px}#title p{margin:0;color:#b9b9c4;font-size:20px;max-width:760px;text-align:center}
+#title code{color:#c9bcff;font-size:16px}
+</style></head><body>
+<div id="title"><img src="icon.png"><h1>AI Readiness Check</h1><p>Can AI search engines find, read and understand your website? A 0-100 score, crawler by crawler, with the fixes.</p><code>MCP server: https://ai-ready-check.hibrandy.com/mcp &nbsp;·&nbsp; tools: check_ai_readiness, draft_llms_txt</code></div>
+<header><img src="icon.png"><b>AI Readiness Check</b><span>Live calls to https://ai-ready-check.hibrandy.com/mcp</span></header>
+<div id="chat"></div>
+<script>
+const EP='https://ai-ready-check.hibrandy.com/mcp';const chat=document.getElementById('chat');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function md(t){const L=t.split('\n');let h='',i=0;while(i<L.length){const l=L[i];
+ if(l.startsWith('```')){let j=i+1,b=[];while(j<L.length&&!L[j].startsWith('```'))b.push(L[j++]);h+='<pre>'+esc(b.join('\n'))+'</pre>';i=j+1;continue}
+ if(l.startsWith('|')){let rows=[];while(i<L.length&&L[i].startsWith('|'))rows.push(L[i++]);rows=rows.filter(r=>!/^\|[-:| ]+\|$/.test(r));
+  h+='<table>'+rows.map((r,k)=>'<tr>'+r.slice(1,-1).split('|').map(c=>(k?'<td>':'<th>')+esc(c.trim())+(k?'</td>':'</th>')).join('')+'</tr>').join('')+'</table>';continue}
+ if(l.startsWith('- '))h+='<div>• '+esc(l.slice(2))+'</div>';else if(l.trim())h+='<div class="'+(h?'':'hl')+'">'+esc(l)+'</div>';i++}return h}
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function type(text){const d=add('user','');for(let i=0;i<text.length;i+=3){d.textContent=text.slice(0,i+3);await sleep(12)}chat.scrollTop=chat.scrollHeight}
+async function call(name,args){const r=await fetch(EP,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})});return (await r.json()).result}
+async function step(label,prompt,name,args,pause=5500){add('case',label);await type(prompt);await sleep(500);
+ add('tool','⚙ '+name+'('+Object.keys(args).join(', ')+')');await sleep(700);const r=await call(name,args);
+ add('out'+(r.isError?' err':''),md(r.content[0].text));chat.scrollTop=chat.scrollHeight;await sleep(pause)}
+async function slowScroll(ms){const end=Date.now()+ms;while(Date.now()<end){chat.scrollTop+=0;await sleep(100)}}
+(async()=>{
+ await sleep(3500);document.getElementById('title').style.opacity=0;await sleep(700);document.getElementById('title').remove();
+ await step('1 · A JavaScript app','Can AI search engines read excalidraw.com? Give me a score and what to fix first.','check_ai_readiness',{url:'excalidraw.com',pages:3},2000);
+ for(let k=0;k<40;k++){chat.scrollTop=chat.scrollHeight;await sleep(100)}await sleep(4500);
+ await step('2 · A news site, more pages','Check bbc.com for AI search readiness across 5 pages.','check_ai_readiness',{url:'https://www.bbc.com',pages:5},2000);
+ for(let k=0;k<40;k++){chat.scrollTop=chat.scrollHeight;await sleep(100)}await sleep(4500);
+ await step('3 · A site that is ready','Is hibrandy.com ready for AI search?','check_ai_readiness',{url:'hibrandy.com',pages:3},5000);
+ await step('4 · Draft an llms.txt','Write a first draft of an llms.txt file for linear.app from its sitemap.','draft_llms_txt',{url:'linear.app'},2000);
+ for(let k=0;k<40;k++){chat.scrollTop=chat.scrollHeight;await sleep(100)}await sleep(4500);
+ await step('Safe handling · private address','Check http://localhost:3000','check_ai_readiness',{url:'http://localhost:3000'},4000);
+ add('case','Done');add('out','<div class="hl">AI Readiness Check only reads public pages of the site you name. It never changes your site, needs no account, and saves nothing.</div><div>Open source: github.com/aliashes123/ai-ready-check</div>');
+ await sleep(4000);window.__done=true})();
+</script></body></html>
