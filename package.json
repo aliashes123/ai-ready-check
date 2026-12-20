@@ -3,11 +3,47 @@
   "version": "0.1.0",
   "description": "Can AI search engines find, read and understand your website? A 0-100 score, crawler by crawler, with the fixes.",
   "type": "module",
-  "bin": { "ai-ready-check": "bin/ai-ready-check.js" },
+  "bin": {
+    "ai-ready-check": "bin/ai-ready-check.js"
+  },
   "main": "src/audit.js",
-  "files": ["bin", "src", "skills", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test test/*.test.js" },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
   "license": "MIT",
-  "author": "Brandy (https://hibrandy.com)"
+  "author": "Brandy (https://hibrandy.com)",
+  "homepage": "https://github.com/aliashes123/ai-ready-check#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aliashes123/ai-ready-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aliashes123/ai-ready-check/issues"
+  },
+  "keywords": [
+    "ai-search",
+    "seo",
+    "aeo",
+    "geo",
+    "llms.txt",
+    "robots.txt",
+    "gptbot",
+    "oai-searchbot",
+    "ai-crawlers",
+    "schema",
+    "structured-data",
+    "claude-skill",
+    "agent-skill",
+    "cli"
+  ]
 }
