@@ -502,6 +502,7 @@ export async function audit(input, { pages: pageCount = 5, render = null, timeou
   const blockedEngines = [...new Set(checks.filter((c) => c.blockedEngines).flatMap((c) => c.blockedEngines))];
   let gradeText = grade(score);
   if (blockedEngines.length && score >= 90) gradeText = grade(89);
+  if (!homePage) gradeText = 'Partial check';
   const signals = parseSignals(robots.signals);
   const training = TRAINING_BOTS.map((b) => ({ token: b.token, owner: b.owner, allowedInRobots: robotsServerError ? false : isAllowed(robots, b.token, homePath).allowed }));
 
