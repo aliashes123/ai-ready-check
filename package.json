@@ -1,0 +1,13 @@
+{
+  "name": "ai-ready-check",
+  "version": "0.1.0",
+  "description": "Can AI search engines find, read and understand your website? A 0-100 score, crawler by crawler, with the fixes.",
+  "type": "module",
+  "bin": { "ai-ready-check": "bin/ai-ready-check.js" },
+  "main": "src/audit.js",
+  "files": ["bin", "src", "skills", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "license": "MIT",
+  "author": "Brandy (https://hibrandy.com)"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ai-ready-check",
+  "displayName": "AI Readiness Check",
+  "version": "0.1.0",
+  "description": "Can ChatGPT, Google AI Mode, Perplexity, Claude and Copilot find, read and understand your website? A 0-100 score, crawler by crawler, with the fixes.",
+  "author": { "name": "Brandy", "url": "https://hibrandy.com" },
+  "homepage": "https://github.com/aliashes123/ai-ready-check",
+  "repository": "https://github.com/aliashes123/ai-ready-check",
+  "license": "MIT",
+  "keywords": ["seo", "ai-search", "aeo", "geo", "robots-txt", "schema", "llms-txt", "crawlers"],
+  "documentationUrl": "https://github.com/aliashes123/ai-ready-check#readme",
+  "supportUrl": "https://github.com/aliashes123/ai-ready-check/issues",
+  "privacyPolicyUrl": "https://hibrandy.com/privacy"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ai-ready-check": {
+      "type": "http",
+      "url": "https://ai-ready-check.hibrandy.com/mcp"
+    }
+  }
+}
