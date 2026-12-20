@@ -126,8 +126,11 @@ const HOME = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 <p>Free and open source: <a href="https://github.com/aliashes123/ai-ready-check">github.com/aliashes123/ai-ready-check</a>. Made by <a href="https://hibrandy.com">Brandy</a>.</p></body></html>`;
 
 export default {
-  async fetch(request) {
+  async fetch(request, env = {}) {
     const url = new URL(request.url);
+    if (url.pathname === '/.well-known/openai-apps-challenge') {
+      return env.OPENAI_APPS_CHALLENGE ? new Response(env.OPENAI_APPS_CHALLENGE, { headers: { 'content-type': 'text/plain' } }) : new Response('Not found', { status: 404 });
+    }
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === '/' && request.method === 'GET') return new Response(HOME, { headers: { 'content-type': 'text/html; charset=utf-8' } });
     if (url.pathname === '/health') return json({ ok: true, version: SERVER.version });
